@@ -44,3 +44,9 @@ twine check dist/*
 2. Run `pytest`, `ruff check .`, `mypy`, `python -m build`, and `twine check dist/*`.
 3. Create a GitHub release/tag.
 4. Publish to PyPI with trusted publishing or a `PYPI_API_TOKEN`.
+
+For trusted publishing, configure PyPI with:
+
+- repository: `grammy-jiang/translation-orchestrator`
+- workflow: `publish.yml`
+- environment: `pypi`
