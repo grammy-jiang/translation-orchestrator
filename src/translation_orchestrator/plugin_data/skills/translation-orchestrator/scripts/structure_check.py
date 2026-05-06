@@ -30,31 +30,25 @@ revert the lint diff (lint may not introduce drift).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Literal
+from translation_orchestrator.core.providers import (
+    CheckStatus as CheckStatus,
+)  # re-export for callers
+from translation_orchestrator.core.providers import (
+    StructureCheckResult as StructureCheckResult,
+)  # re-export for callers
+from translation_orchestrator.core.structure_checker import (
+    LocalDeterministicStructureProvider,
+)
 
-CheckStatus = Literal["pass", "fail", "missing"]
-
-
-@dataclass
-class StructureCheckResult:
-    hc1_citation: CheckStatus
-    hc1_wikilink: CheckStatus
-    hc2_equation_figure: CheckStatus
-    hc5_controlled: CheckStatus
-    hc6_polarity: CheckStatus
-    hc10_verbatim_block: CheckStatus
-    numeral_integrity: CheckStatus
-    mask_leakage: CheckStatus
-    findings: list[dict] = field(default_factory=list)   # span-level failure details
+_PROVIDER = LocalDeterministicStructureProvider()
 
 
 def structure_check(
     source_md: str,
     target_md_unmasked: str,
-    structure_map: dict,
+    structure_map: dict,  # type: ignore[type-arg]
     controlled_non_translation: list[str],
-    blocks: list[dict] | None = None,  # parsed prepare/blocks.json
+    blocks: list[dict] | None = None,  # type: ignore[type-arg]  # parsed prepare/blocks.json
 ) -> StructureCheckResult:
     """Run all deterministic HC checks. Returns per-check status + findings.
 
@@ -63,18 +57,32 @@ def structure_check(
     or any verbatim entry is missing its `verbatim_hash`, hc10_verbatim_block
     is reported as "missing" (fail-closed).
     """
-    raise NotImplementedError("Bind to host parser at install time.")
+    return _PROVIDER.check(
+        source_md=source_md,
+        target_md=target_md_unmasked,
+        structure_map=structure_map,
+        controlled_non_translation=controlled_non_translation,
+        blocks=blocks,
+    )
 
 
 def hc_violations(result: StructureCheckResult) -> list[str]:
     """Convenience: list HC ids that failed (or were missing)."""
     out: list[str] = []
-    if result.hc1_citation != "pass": out.append("HC1")
-    if result.hc1_wikilink != "pass": out.append("HC1-wikilink")
-    if result.hc2_equation_figure != "pass": out.append("HC2")
-    if result.hc5_controlled != "pass": out.append("HC5")
-    if result.hc6_polarity != "pass": out.append("HC6")
-    if result.hc10_verbatim_block != "pass": out.append("HC10")
-    if result.numeral_integrity != "pass": out.append("HC2-numeric")
-    if result.mask_leakage != "pass": out.append("MASK-LEAK")
+    if result.hc1_citation != "pass":
+        out.append("HC1")
+    if result.hc1_wikilink != "pass":
+        out.append("HC1-wikilink")
+    if result.hc2_equation_figure != "pass":
+        out.append("HC2")
+    if result.hc5_controlled != "pass":
+        out.append("HC5")
+    if result.hc6_polarity != "pass":
+        out.append("HC6")
+    if result.hc10_verbatim_block != "pass":
+        out.append("HC10")
+    if result.numeral_integrity != "pass":
+        out.append("HC2-numeric")
+    if result.mask_leakage != "pass":
+        out.append("MASK-LEAK")
     return out

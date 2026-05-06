@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "translation-orchestrator/schemas/signal_config.json",
+  "title": "Signal Provider Configuration",
+  "description": "Configures the model-backed verification signal provider used during the verify-before-accept gate. Embedded in job.json under the 'signal_config' key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider"],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": ["none", "local", "cloud"],
+      "description": "Selects the signal backend. 'none' disables model-backed signals (fail-closed behaviour, all sections escalated). 'local' routes calls to a local model service at localhost (safe for Green and Amber data). 'cloud' routes calls to a remote endpoint (Green data only; blocked at adapter construction for Amber or Red)."
+    },
+    "endpoint_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Base URL for the model service. Required when provider='cloud'; optional when provider='local' (defaults to http://localhost:8080)."
+    },
+    "timeout": {
+      "type": "number",
+      "minimum": 1,
+      "default": 30,
+      "description": "HTTP request timeout in seconds."
+    }
+  },
+  "if": {
+    "properties": {
+      "provider": { "const": "cloud" }
+    },
+    "required": ["provider"]
+  },
+  "then": {
+    "required": ["endpoint_url"],
+    "properties": {
+      "endpoint_url": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "examples": [
+    {
+      "provider": "none"
+    },
+    {
+      "provider": "local",
+      "endpoint_url": "http://localhost:8080",
+      "timeout": 30
+    },
+    {
+      "provider": "cloud",
+      "endpoint_url": "https://api.example.com/signals",
+      "timeout": 60
+    }
+  ]
+}

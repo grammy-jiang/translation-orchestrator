@@ -101,7 +101,8 @@ When invoked on a translation job:
 1. Read `references/GROUNDING.md`. Treat HC1–HC10 as inviolable.
 2. Read `references/AGENTS.md`. Refuse to proceed if the project-scoped 5-principle audit is missing or scores below GCS 4.0.
 3. Read or create `runs/{job_id}/job.json` (matches `schemas/job.json`). Resolve the selected domain plugin from `references/domain-plugin-registry.json` (default primary domain: `academic`; starter domains: `academic`, `news`, `finance`, `engineering`, `legal`, `marketing`, `software-docs`).
-4. Hand the work to the `translation-master` agent.
+4. **Run preflight.** Execute `translation-orchestrator preflight --job runs/{job_id}/job.json`. If it exits non-zero, surface the `blockers` list and the `remediation` map to the operator and **stop**. Do not hand off to `translation-master` until preflight passes.
+5. Hand the work to the `translation-master` agent.
 5. Run Skim → Prepare → per-section pipeline → Finalize → optional Self-Compare; persist every artifact under `runs/{job_id}/`. See `references/storage-layout.md` *(or [[ai-agent-translation-system-plan]] §"State, Storage, and Provenance")*.
 6. Stop when all sections are accepted, the iteration cap is reached, or an HC cannot be satisfied. Escalate the last case.
 

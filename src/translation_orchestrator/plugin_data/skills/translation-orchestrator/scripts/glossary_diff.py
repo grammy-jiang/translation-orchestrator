@@ -57,19 +57,20 @@ Detection of multi-form fragmentation (HC9):
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from translation_orchestrator.core.glossary_differ import (
+    LocalDeterministicGlossaryProvider,
+)
+from translation_orchestrator.core.providers import (
+    GlossaryDiffInputs as GlossaryDiffInputs,
+)  # re-export for callers
+
+_PROVIDER = LocalDeterministicGlossaryProvider()
 
 
-@dataclass
-class GlossaryDiffInputs:
-    target_md: str
-    paper_local_glossary: dict
-    corpus_global_glossary: dict
-    controlled_non_translation: list[str]
-    preserve_english_terms: list[dict] | None = None
-    skim_glossary: dict | None = None  # parsed skim.json; required for HC9
-    profile_first_mention_scope: str = "section"  # section | document | none
+def glossary_diff(inputs: GlossaryDiffInputs) -> dict:  # type: ignore[type-arg]
+    """Compute applied / skipped / conflict-resolved glossary entries.
 
-
-def glossary_diff(inputs: GlossaryDiffInputs) -> dict:
-    raise NotImplementedError("Bind to tokenizer/aligner at install time.")
+    Delegates to LocalDeterministicGlossaryProvider.diff().
+    See module docstring for the full output schema.
+    """
+    return _PROVIDER.diff(inputs)

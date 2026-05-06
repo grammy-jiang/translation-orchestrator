@@ -35,12 +35,12 @@ Mapping schema:
 from __future__ import annotations
 
 
-def mask_document(src_md: str) -> tuple[str, dict]:
+def mask_document(src_md: str) -> tuple[str, dict]:  # type: ignore[type-arg]
     """Mask structural elements in source markdown. Returns (masked_md, mapping)."""
     raise NotImplementedError("Bind to host parser at install time.")
 
 
-def unmask_document(target_md: str, mapping: dict) -> str:
+def unmask_document(target_md: str, mapping: dict) -> str:  # type: ignore[type-arg]
     """Restore placeholders in target. Must be byte-identical for HC1/HC2 entries."""
     raise NotImplementedError("Bind to host parser at install time.")
 

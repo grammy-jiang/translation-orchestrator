@@ -1,0 +1,23 @@
+# Allowed CLI commands for agent sessions.
+# One command prefix per line.  Wildcards not supported.
+
+uv run pytest
+uv run isort
+uv run black
+uv run ruff check
+uv run mypy
+uv run translation-orchestrator domains
+uv run translation-orchestrator validate
+uv run translation-orchestrator setup
+uv run translation-orchestrator build-plugin
+uv run translation-orchestrator preflight
+uv run translation-orchestrator eval
+uv run translation-orchestrator run
+uv run translation-orchestrator resume
+uv run translation-orchestrator audit
+uv run translation-orchestrator mcp config
+local-agent-harness check
+local-agent-harness validate
+local-agent-harness report
+local-agent-harness assess
+local-agent-harness refresh

@@ -23,9 +23,9 @@ task changes. Lower-layer files (`AGENTS.md`, runtime overlays, `SKILL.md`,
 Defaults that a human reviewer may override per project. Lower layers may
 override CPs but must record the override in `AGENTS.md`.
 
-- CP1 — Formatter: `<TBD>`.
-- CP2 — Linter: `<TBD>`.
-- CP3 — Test runner: `<TBD>`.
+- CP1 — Formatter: `isort` (imports) → `black` (code); line length 88.
+- CP2 — Linter: `ruff` (linting only, formatting disabled).
+- CP3 — Test runner: `pytest`; `uv run pytest` in uv-managed environments.
 - CP4 — Branch naming: `agent/<task-slug>`.
 - CP5 — Commit message style: Conventional Commits.
 - CP6 — Review style: at least one human reviewer on agent-authored PRs.

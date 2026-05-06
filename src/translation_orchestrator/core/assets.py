@@ -133,6 +133,49 @@ def validate_assets() -> ValidationResult:
             raise ValueError("SKILL.md frontmatter must not contain angle brackets")
         checked.append("SKILL.md")
 
+        # Validate eval fixture JSONL files for each domain.
+        _FIXTURE_MINIMUMS: dict[str, int] = {
+            "academic": 20,
+            "engineering": 15,
+            "software-docs": 15,
+        }
+        references_dir = skill_dir / "references"
+        for domain, minimum in _FIXTURE_MINIMUMS.items():
+            fixture_path = references_dir / domain / "eval-fixtures.jsonl"
+            if not fixture_path.exists():
+                raise ValueError(
+                    f"eval-fixtures.jsonl missing for domain {domain!r}: {fixture_path}"
+                )
+            raw = fixture_path.read_text(encoding="utf-8")
+            lines = [ln for ln in raw.splitlines() if ln.strip()]
+            if not lines:
+                raise ValueError(f"eval-fixtures.jsonl for domain {domain!r} is empty")
+            valid_count = 0
+            for i, line in enumerate(lines, start=1):
+                entry: Any = json.loads(line)
+                if not isinstance(entry, dict):
+                    raise ValueError(
+                        f"eval-fixtures.jsonl:{domain}: line {i} must be a JSON object"
+                    )
+                _required = ("section_id", "source_md", "reference_zh", "expected_gate")
+                missing = {k for k in _required if k not in entry}
+                if missing:
+                    raise ValueError(
+                        f"eval-fixtures.jsonl:{domain}: line {i} missing keys: {missing}"
+                    )
+                if entry["expected_gate"] not in ("accept", "escalate"):
+                    raise ValueError(
+                        f"eval-fixtures.jsonl:{domain}: line {i} "
+                        "expected_gate must be 'accept' or 'escalate'"
+                    )
+                valid_count += 1
+            if valid_count < minimum:
+                raise ValueError(
+                    f"eval-fixtures.jsonl for domain {domain!r} has {valid_count} entries;"
+                    f" need \u2265 {minimum}"
+                )
+            checked.append(f"references/{domain}/eval-fixtures.jsonl")
+
     return ValidationResult(checked_files=tuple(checked))
 
 
@@ -194,7 +237,9 @@ def build_plugin_bundle(output: Path) -> Path:
     (output / ".mcp.json").write_text(render_mcp_json(), encoding="utf-8")
     start_mcp = output / "start-mcp.sh"
     start_mcp.write_text(render_start_mcp(), encoding="utf-8")
-    start_mcp.chmod(start_mcp.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    start_mcp.chmod(
+        start_mcp.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
+    )
 
     copy_resource_tree(skill_resource(), output / "skills" / SKILL_NAME)
     copy_resource_tree(agents_resource(), output / "agents")

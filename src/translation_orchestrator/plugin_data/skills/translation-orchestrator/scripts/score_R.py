@@ -23,29 +23,21 @@ Fail-closed:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from translation_orchestrator.core.providers import (
+    RInputs as RInputs,
+)  # re-export for callers
+from translation_orchestrator.core.scorer import LocalDeterministicScoringProvider
+from translation_orchestrator.core.scorer import (
+    is_accept as is_accept,
+)  # re-export for callers
+
+_PROVIDER = LocalDeterministicScoringProvider()
 
 
-@dataclass
-class RInputs:
-    section_id: str
-    reviews: dict          # reviewer_name -> review.json dict
-    qe_debiased: float | None
-    qe_raw: float
-    hc_violations: list[str]
-    weights: dict          # reviewer_name -> weight from profile
-    lambda_hc: float
-    lambda_qe: float
-
-
-def score_R(inputs: RInputs) -> dict:
+def score_R(inputs: RInputs) -> dict:  # type: ignore[type-arg]
     """Compute R(x). Returns {'R': float, 'breakdown': {...}, 'fail_closed': bool}.
 
-    Implementation must be deterministic and side-effect-free apart from logging.
+    Delegates to LocalDeterministicScoringProvider.score().
+    Implementation is deterministic and side-effect-free apart from logging.
     """
-    raise NotImplementedError("Bind to numeric backend at install time.")
-
-
-def is_accept(R: float, tau_R: float, hc_violations: list[str]) -> bool:
-    """Final accept predicate: R <= tau_R AND no HC violations."""
-    return R <= tau_R and len(hc_violations) == 0
+    return _PROVIDER.score(inputs)

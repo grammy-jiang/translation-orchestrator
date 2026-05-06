@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "translation-orchestrator"
-version = "0.1.0"
+version = "0.2.0"
 description = "Installable translation-orchestrator skill, subagents, and local package tooling for faithfulness-first domain-plugin document translation."
 readme = "README.md"
 license = "MIT"
@@ -64,7 +64,6 @@ module-root = "src"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["src/translation_orchestrator/plugin_data/skills/translation-orchestrator/scripts"]
 
 [tool.ruff.lint]
 select = ["A", "B", "C4", "E", "F", "I", "PT", "RUF", "SIM", "UP", "W"]
@@ -74,7 +73,6 @@ ignore = ["B008"]
 python_version = "3.11"
 strict = true
 files = ["src/translation_orchestrator"]
-exclude = ["src/translation_orchestrator/plugin_data/skills/translation-orchestrator/scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

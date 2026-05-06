@@ -25,7 +25,9 @@ def test_cli_domains_json() -> None:
 def test_setup_project_root(tmp_path: Path) -> None:
     result = runner.invoke(app, ["setup", "--project-root", str(tmp_path)])
     assert result.exit_code == 0
-    assert (tmp_path / ".github" / "skills" / "translation-orchestrator" / "SKILL.md").exists()
+    assert (
+        tmp_path / ".github" / "skills" / "translation-orchestrator" / "SKILL.md"
+    ).exists()
     assert (tmp_path / ".github" / "agents" / "translation-master.agent.md").exists()
 
 

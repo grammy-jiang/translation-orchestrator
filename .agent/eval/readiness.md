@@ -1,44 +1,37 @@
+<!-- local-agent-harness:readiness:v1 -->
 # AI-Readiness Report
 
 | Field | Value |
 |---|---|
-| Repository | `translation-orchestrator` |
-| Run timestamp | `2026-05-06` |
-| Detected stage | `S2` |
+| Repository | `/home/grammy-jiang/projects/translation-orchestrator` |
+| Run timestamp | `2026-05-06T09:48:44Z` |
+| Detected stage | `S3` |
 | Detected runtimes | `copilot-cli` |
 
-## Score (0-5 per axis)
+## Score (0–5 per axis)
 
-| Axis | Score | Evidence |
-|---|---:|---|
-| Agent config | 4 | `AGENTS.md`, `GROUNDING.md`, Copilot overlay, bundled skill and subagents. |
-| Documentation | 4 | `README.md`, `CHANGELOG.md`, skill evaluation and troubleshooting references. |
-| CI/CD | 4 | verify, governance, build, twine check, manifest regression, publish workflow. |
-| Code structure | 4 | `src/`, `tests/`, package data, CLI/core split. |
-| Security | 4 | gitleaks in pre-commit and CI, secret patterns ignored. |
-
-Total: 20 / 25
+| Axis | Score |
+|---|---|
+| Agent config | 4 |
+| Documentation | 1 |
+| CI/CD | 4 |
+| Code structure | 5 |
+| Security | 1 |
+| **Total** | **15 / 25** |
 
 ## Missing artifacts
 
-- Branch protection must be configured on GitHub after repository creation.
-- PyPI trusted publishing must be configured for the `pypi` environment before release publication.
+- (none)
 
-## Next-stage upgrade list (monotonic)
+## Machine block
 
-To advance from `S2` to `S3`:
+```
+stage=S3
+total=15
+agent_config=4
+documentation=1
+ci_cd=4
+code_structure=5
+security=1
+```
 
-1. Add live end-to-end fixture jobs for at least `academic`, `news`, `finance`, and `engineering`.
-2. Add signed release provenance / SBOM if the package becomes production-critical.
-
-## Verification gates installed
-
-- [x] pre-commit
-- [x] verify.yml
-- [x] governance.yml
-- [x] manifest_regression.py
-- [x] redaction_smoke.py
-
-## Notes
-
-Initial package repository generated from the Research vault's translation-orchestrator skill and translation subagents.

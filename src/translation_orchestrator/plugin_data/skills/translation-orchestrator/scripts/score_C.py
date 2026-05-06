@@ -20,12 +20,12 @@ from dataclasses import dataclass
 
 @dataclass
 class CInputs:
-    target_partial_md: str       # accepted sections, concatenated
+    target_partial_md: str  # accepted sections, concatenated
     current_section_md: str
-    entity_graph: dict
-    weights: dict                # default {relevance: 0.30, organization: 0.25, transition: 0.20, focus: 0.25}
+    entity_graph: dict  # type: ignore[type-arg]
+    weights: dict  # type: ignore[type-arg]  # default {relevance: 0.30, organization: 0.25, transition: 0.20, focus: 0.25}
 
 
-def score_C(inputs: CInputs) -> dict:
+def score_C(inputs: CInputs) -> dict:  # type: ignore[type-arg]
     """Returns {'C': float, 'sub': {...}, 'span_findings': [...]}."""
     raise NotImplementedError("Bind to DCoEM probe at install time.")

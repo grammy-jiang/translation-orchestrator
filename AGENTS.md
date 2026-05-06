@@ -7,18 +7,18 @@ Specializes — never relaxes — the constraints in `GROUNDING.md`.
 
 | Field | Value |
 |---|---|
-| Primary CLI | `<claude-code | codex-cli | copilot-cli | cursor>` |
-| CLI version | `<x.y.z>` |
-| Model family | `<e.g. claude-opus-4.7>` |
-| Default permission mode | `<read-only | plan | default | accept-edits>` |
-| Sandbox | `<devcontainer | docker | host>` |
-| Maturity stage | `<S0 | S1 | S2 | S3>` |
+| Primary CLI | `copilot-cli` |
+| CLI version | `0.142.0` |
+| Model family | `claude-sonnet-4.6` |
+| Default permission mode | `accept-edits` |
+| Sandbox | `host` |
+| Maturity stage | `S3` |
 
 ## Success Definition
 
 A task is complete when:
 
-1. All tests in `<test-runner>` pass.
+1. All tests in `pytest` pass.
 2. Linter and formatter are clean.
 3. No new secrets, SAST, or dependency findings.
 4. PR description summarizes the change, risks, and verification evidence.
@@ -51,8 +51,8 @@ Reviewers grade on:
 
 Inherits `GROUNDING.md`. This project additionally treats:
 
-- `<path/to/sensitive>` as Red.
-- `<path/to/internal>` as Amber.
+- `runs/*/document/` (translated output under review) as Amber.
+- `runs/*/.env` and any API key files as Red.
 
 ## Quality Gate (merge-blocking)
 
@@ -66,11 +66,11 @@ Inherits `GROUNDING.md`. This project additionally treats:
 
 | Budget | Value |
 |---|---|
-| Max turns per session | `<e.g. 40>` |
-| Token cap (input+output) | `<e.g. 200k>` |
-| Wall-clock cap | `<e.g. 60 min>` |
-| Command cap | `<e.g. 100>` |
-| Compaction trigger | `<e.g. 70 % of cap>` |
+| Max turns per session | `60` |
+| Token cap (input+output) | `400k` |
+| Wall-clock cap | `90 min` |
+| Command cap | `150` |
+| Compaction trigger | `70 % of cap` |
 
 ## PR Evidence
 
