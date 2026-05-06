@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "translation-orchestrator/schemas/preserve_english.json",
+  "title": "Controlled English Preservation Vocabulary",
+  "description": "Job-level HC5 vocabulary of common professional English terms that remain English in Chinese translation. Lives at runs/<job-id>/prepare/preserve_english.json.",
+  "type": "object",
+  "required": [
+    "job_id",
+    "terms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "en",
+          "category",
+          "frequency",
+          "sections_seen",
+          "preserve",
+          "rationale",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "acronym",
+              "model",
+              "method",
+              "benchmark",
+              "dataset",
+              "metric",
+              "protocol",
+              "api",
+              "software",
+              "paper_system",
+              "framework",
+              "other"
+            ]
+          },
+          "frequency": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sections_seen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preserve": {
+            "type": "boolean",
+            "const": true
+          },
+          "allow_chinese_explanation_once": {
+            "type": "boolean",
+            "default": false
+          },
+          "known_chinese_paraphrases": {
+            "type": "array",
+            "description": "Chinese forms that should be treated as translated violations unless used as the one allowed explanation.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "skim",
+              "job_seed",
+              "corpus_global",
+              "human_override"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

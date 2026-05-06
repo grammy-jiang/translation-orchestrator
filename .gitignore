@@ -1,0 +1,17 @@
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/*
+!dist/.gitignore
+*.egg-info/
+__pycache__/
+
+# local-agent-harness
+.agent/logs/
+.env
+.env.*
+*.pem
+*.key

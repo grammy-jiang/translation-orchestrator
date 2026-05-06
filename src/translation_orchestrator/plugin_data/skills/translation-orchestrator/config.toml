@@ -1,0 +1,88 @@
+# translation-orchestrator default configuration
+#
+# Surface-level tunable knobs. Hard Constraints (HCs) are NOT here — they live
+# in references/GROUNDING.md and are enforced by scripts/structure_check.py and
+# the verify-before-accept gate.
+#
+# Per-domain plugins override these values in references/profile-<domain>.md and
+# are resolved through references/domain-plugin-registry.json.
+
+[skill]
+default_profile = "academic"
+default_primary_domain = "academic"
+default_target_language = "zh"
+iteration_cap = 3
+plugin_registry = "references/domain-plugin-registry.json"
+
+[verify_before_accept]
+# Fail-closed on missing signals.
+fail_closed = true
+require_back_translation = true
+require_hedge_aware_nli = true
+require_structure_round_trip = true
+require_glossary_lint = true
+require_preserve_english_lint = true
+require_qe_debias = true
+
+[thresholds]
+# tau_R is the maximum acceptable R(x) score; sections with R > tau_R are rejected.
+# Per-domain overrides live in references/profile-<domain>.md.
+tau_R = 0.30
+# Document-level coherence floor (DCoEM C).
+C_min = 0.70
+# Δ_faith alert threshold; alert if agent faithfulness drops below baseline by this much.
+delta_faith_alert = -0.02
+
+[reviewers]
+# Default reviewer chain order. Profiles may add or remove reviewers, never weaken HC coverage.
+chain = [
+  "faithfulness",
+  "terminology",
+  "style",
+  "coherence",
+  "citation-structure",
+]
+# Persona bias for Gap-3 mitigation (sycophancy resistance).
+persona_troublemaker = ["faithfulness", "style"]
+persona_peacemaker = ["terminology", "coherence"]
+
+[router]
+# Pareto utility U weights. Sum should be ~1.0.
+w_quality = 0.55
+w_cost = 0.20
+w_latency = 0.10
+w_classification = 0.15
+# Backbone candidates per section (QE shortlist size before MBR).
+N_candidates = 4
+
+[topology]
+# Moderately sparse: each reviewer reads target + small contextual window, not full debate trace.
+sparsity = "moderate"
+# N agents in the reviewer pool (Gap-3 sweet spot is 4-5).
+N_agents = 5
+
+[evaluation]
+# In-house metric targets.
+atsr_target = 0.70
+atsr_drop_alert_pp = 5.0
+require_plugin_fixture_baseline = true
+compare_open_local_before_route_change = true
+
+[storage]
+runs_root = "runs"
+session_jsonl = "logs/pipeline.jsonl"
+audit_jsonl = "logs/audit.jsonl"
+plugin_dir = "plugin"
+
+[terminology]
+# Build and enforce a job-level list of common professional English terms that
+# should remain English in Chinese translation (HC5).
+build_preserve_english = true
+preserve_english_artifact = "prepare/preserve_english.json"
+load_plugin_glossary_seeds = true
+
+[classification]
+# Routing gates per data classification (HC7).
+red_allow_cloud = false
+amber_endpoint_allowlist_required = true
+green_unrestricted = true

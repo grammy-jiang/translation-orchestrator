@@ -1,0 +1,36 @@
+{
+  // Default markdownlint-cli2 config shipped with translation-orchestrator.
+  // Tuned for academic Chinese prose with embedded English/LaTeX/Mermaid.
+  // Override per-job via job.json.lint_overrides; document choices in
+  // references/lint-policy.md.
+  "config": {
+    "default": true,
+    // Disabled rules (not appropriate for translated academic prose):
+    "MD013": false, // line-length: CN sentences run long; we don't reflow
+    "MD033": false, // inline HTML: needed for <sup>, <a id="...">, etc.
+    "MD034": false, // bare URLs: appear inside citation tokens
+    "MD036": false, // emphasis-as-heading: used for definition leads
+    "MD040": false, // fenced-code-language: mermaid blocks unspecified ok
+    "MD041": false, // first-line-h1: blockquote metadata may precede H1
+    "MD051": false, // link-fragments: cross-doc anchors common in vault
+    "MD060": false, // table-pipe-style: source dictates spacing
+    // Tuned rules:
+    "MD024": { "siblings_only": true }, // duplicate headings ok across sections
+    "MD025": false, // single-h1: appendices may add H1
+    "MD007": false, // ul-indent: lists may use 4-space convention
+    "MD012": false, // multiple-blank-lines: section breaks intentional
+    // Enabled (translation-relevant):
+    "MD009": { "br_spaces": 0, "list_item_empty_lines": false, "strict": true }, // trailing whitespace = CN cleanliness
+    "MD022": true, // blanks-around-headings
+    "MD031": true, // blanks-around-fences
+    "MD032": true  // blanks-around-lists
+  },
+  "globs": ["**/document/target.md"],
+  "ignores": [
+    "**/runs/**/sections/**",
+    "**/runs/**/prepare/**",
+    "**/runs/**/candidates/**",
+    "**/logs/**",
+    "node_modules/**"
+  ]
+}

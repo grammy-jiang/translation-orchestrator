@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "translation-orchestrator/schemas/job.json",
+  "title": "Translation Job Descriptor",
+  "description": "Per-job ephemeral input. Lives at runs/<job-id>/job.json. No HC overrides allowed at this tier.",
+  "type": "object",
+  "required": [
+    "job_id",
+    "source_path",
+    "target_language",
+    "profile",
+    "classification",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "description": "Unique job id; used as the directory name under runs/."
+    },
+    "source_path": {
+      "type": "string",
+      "description": "Path to source document (PDF or Markdown)."
+    },
+    "target_language": {
+      "type": "string",
+      "description": "BCP-47 language tag, e.g., zh-CN, zh-TW."
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "academic",
+        "news",
+        "finance",
+        "engineering",
+        "legal",
+        "marketing",
+        "software-docs"
+      ]
+    },
+    "primary_domain": {
+      "type": "string",
+      "enum": [
+        "academic",
+        "news",
+        "finance",
+        "engineering",
+        "legal",
+        "marketing",
+        "software-docs"
+      ],
+      "description": "Governing domain plugin selected by provenance \u00d7 topic \u00d7 genre. Must match profile for new jobs; profile is retained for backward compatibility."
+    },
+    "secondary_domains": {
+      "type": "array",
+      "description": "Optional secondary plugins whose glossary seeds or route overrides may be imported without weakening the governing primary domain.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "academic",
+          "news",
+          "finance",
+          "engineering",
+          "legal",
+          "marketing",
+          "software-docs"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "plugin_registry_path": {
+      "type": "string",
+      "default": ".github/skills/translation-orchestrator/references/domain-plugin-registry.json",
+      "description": "Read-only registry used to resolve primary_domain and secondary_domains."
+    },
+    "resolved_plugin": {
+      "type": "object",
+      "description": "Frozen plugin metadata copied into runs/<job-id>/plugin/plugin.json before Prepare.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "profile_path",
+        "frozen_copy_path"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "profile_path": {
+          "type": "string"
+        },
+        "frozen_copy_path": {
+          "type": "string"
+        },
+        "style_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "glossary_seed_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eval_fixtures_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route_overrides_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "red",
+        "amber",
+        "green"
+      ],
+      "description": "Per GROUNDING.md HC7. Routes are gated on this."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cost_budget": {
+      "type": "number",
+      "description": "Maximum job cost in USD. Router and master enforce."
+    },
+    "latency_budget_seconds": {
+      "type": "number"
+    },
+    "success_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User-defined success criteria for this paper. Master checks at the end."
+    },
+    "human_reviewer_queue": {
+      "type": "string",
+      "description": "Path or webhook to enqueue escalations. Required for academic and legal profiles."
+    },
+    "corpus_glossary_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain_glossary_seed_paths": {
+      "type": "array",
+      "description": "Resolved glossary seed paths from the primary plugin plus any allowed secondary plugins.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "controlled_non_translation_list": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preserve_english_seed_terms": {
+      "type": "array",
+      "description": "Optional user-supplied professional English terms to keep English in the Chinese translation. Prepare merges these into prepare/preserve_english.json.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

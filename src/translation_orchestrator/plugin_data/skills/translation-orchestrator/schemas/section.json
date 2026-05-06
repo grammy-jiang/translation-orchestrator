@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "translation-orchestrator/schemas/section.json",
+  "title": "Translation Section State",
+  "description": "Per-section state. Lives at runs/<job-id>/sections/<section_id>/state.json.",
+  "type": "object",
+  "required": [
+    "section_id",
+    "type",
+    "status",
+    "round"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "section_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "abstract",
+        "introduction",
+        "background",
+        "related_work",
+        "methods",
+        "results",
+        "discussion",
+        "conclusion",
+        "references",
+        "appendix",
+        "table",
+        "figure_caption",
+        "code_block",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "routing",
+        "translating",
+        "verifying",
+        "reviewing",
+        "accepted",
+        "escalated",
+        "rejected"
+      ]
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "route": {
+      "type": "object"
+    },
+    "candidates_count": {
+      "type": "integer"
+    },
+    "qe_raw": {
+      "type": "number"
+    },
+    "qe_debiased": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "R": {
+      "type": "number"
+    },
+    "tau_R": {
+      "type": "number"
+    },
+    "verify_before_accept": {
+      "type": "object",
+      "properties": {
+        "back_translation": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        },
+        "hedge_aware_nli": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        },
+        "structure_round_trip": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        },
+        "glossary_lint": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        },
+        "qe_debias_R": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        },
+        "hc_invariant": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "missing"
+          ]
+        }
+      }
+    },
+    "reviews_by_round": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "review.json"
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalation_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "block_policies": {
+      "type": "array",
+      "description": "Snapshot of per-block policy assignments for this section, copied from prepare/blocks.json. Translator-Backbone reads this to enforce HC10. Each entry mirrors schemas/blocks.json.blocks[].",
+      "items": {
+        "type": "object"
+      }
+    },
+    "first_mention_applied": {
+      "type": "array",
+      "description": "Glossary entries whose CP4 state transitioned to applied in this section. Used by Reviewer-Terminology to flag redundant re-emissions.",
+      "items": {
+        "type": "object",
+        "required": [
+          "en",
+          "zh",
+          "scope"
+        ],
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "zh": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "document",
+              "section"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

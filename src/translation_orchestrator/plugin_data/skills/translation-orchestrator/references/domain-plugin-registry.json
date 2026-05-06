@@ -1,0 +1,55 @@
+{
+  "version": "2026-05-05",
+  "selection_rule": "Choose the primary plugin by provenance \u00d7 topic \u00d7 genre. Use secondary plugins only for glossary seeds and route overrides; they never weaken the primary plugin's hard constraints.",
+  "domains": {
+    "academic": {
+      "profile": "references/profile-academic.md",
+      "style": "references/profile-academic.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-academic.md#section-type-routing-hints"
+    },
+    "news": {
+      "profile": "references/profile-news.md",
+      "style": "references/profile-news.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-news.md#section-type-routing-hints"
+    },
+    "finance": {
+      "profile": "references/profile-finance.md",
+      "style": "references/profile-finance.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-finance.md#section-type-routing-hints"
+    },
+    "engineering": {
+      "profile": "references/profile-engineering.md",
+      "style": "references/profile-engineering.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-engineering.md#section-type-routing-hints"
+    },
+    "legal": {
+      "profile": "references/profile-legal.md",
+      "style": "references/profile-legal.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-legal.md"
+    },
+    "marketing": {
+      "profile": "references/profile-marketing.md",
+      "style": "references/profile-marketing.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-marketing.md"
+    },
+    "software-docs": {
+      "profile": "references/profile-software-docs.md",
+      "style": "references/profile-software-docs.md#cp-specializations",
+      "glossary_seed": null,
+      "eval_fixtures": null,
+      "route_overrides": "references/profile-software-docs.md"
+    }
+  }
+}
